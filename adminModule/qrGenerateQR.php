@@ -26,8 +26,8 @@ function insertQuery($con, $res_code, $num)
         echo "<script>alert('Unexpected Error!');</script>";
     }
 }
-
-$ip_add = "localhost";
+// Enter ip address for qr code
+$ip_add = "192.168.0.100";
 
 for ($num = 1; $num <= $table_num; $num++) {
     $url = "$ip_add/restaurant/customerModule/order.php?res_code=$res_code&table_num=$num";

@@ -1,14 +1,71 @@
 <?php
 session_start();
+
 if (isset($_SESSION['is_error'])) {
     $phone = $_SESSION['phone'];
     $password = $_SESSION['password'];
     $is_error = $_SESSION['is_error'];
+    $res_code = $_SESSION['res_code'] ?? NULL;
     session_destroy();
 } else {
     $phone = NULL;
     $password = NULL;
     $is_error = NULL;
+    $res_code = isset($_GET['res_code']) ? $_GET['res_code'] : NULL;
+}
+
+// fetch restaurants list
+$con = mysqli_connect("localhost","root","","scantodine");
+$restaurants = [];
+if ($con) {
+    $res_query = mysqli_query($con, "SELECT res_code,res_name,res_image FROM restaurant ORDER BY res_name");
+    if ($res_query) {
+        $restaurants = mysqli_fetch_all($res_query, MYSQLI_ASSOC);
+    }
+}
+
+if (!$res_code) {
+    ?>
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Select Restaurant</title>
+        <link rel="shortcut icon" type="x-icon" href="../indexPage/logo.ico">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+            integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+        <style>
+            body {font-family: 'Poppins',sans-serif; background: #f8f9fa;}
+            .restaurant-list {max-width:900px;margin:60px auto; display:flex;flex-wrap:wrap;gap:20px;justify-content:center;}
+            .restaurant-card {width:200px; text-align:center; text-decoration:none; color:#333; border:1px solid #ddd; border-radius:8px; overflow:hidden; background:#fff; transition:transform .2s,box-shadow .2s;}
+            .restaurant-card:hover {transform:scale(1.05); box-shadow:0 4px 15px rgba(0,0,0,.1);}
+            .restaurant-card img {width:100%; height:140px; object-fit:cover;}
+            .restaurant-card span {display:block; padding:10px 0; font-weight:bold;}
+            .no-rest {text-align:center; color:#a00;}
+        </style>
+    </head>
+    <body>
+        <div class="restaurant-list">
+            <h2 class="text-center" style="width:100%;">Choose your restaurant</h2>
+            <?php
+            if (empty($restaurants)) {
+                echo '<p class="no-rest">No restaurants available. Please contact administrator.</p>';
+            } else {
+                foreach ($restaurants as $r) {
+                    $img = !empty($r['res_image']) ? $r['res_image'] : 'placeholder.png';
+                    echo '<a class="restaurant-card" href="chef_login.php?res_code='.$r['res_code'].'">'
+                        .'<img src="../restaurant_images/'.htmlspecialchars($img).'" alt="'.htmlspecialchars($r['res_name']).'">'
+                        .'<span>'.htmlspecialchars($r['res_name']).'</span>'
+                        .'</a>';
+                }
+            }
+            ?>
+        </div>
+    </body>
+    </html>
+    <?php
+    exit();
 }
 ?>
 <!DOCTYPE html>
@@ -481,7 +538,26 @@ if (isset($_SESSION['is_error'])) {
                 <div class="login">
                     <div class="login-box">
                         <h2>Login as a Chef</h2>
+                        <?php if (!empty($res_code)) {
+                            $name = '';
+                            $img = '';
+                            foreach ($restaurants as $r) {
+                                if ($r['res_code'] == $res_code) {
+                                    $name = $r['res_name'];
+                                    $img = $r['res_image'];
+                                    break;
+                                }
+                            }
+                            $imgTag = '';
+                            if ($img) {
+                                $imgTag = '<img src="../restaurant_images/'.htmlspecialchars($img).'" alt="'.htmlspecialchars($name).'" style="height:40px;vertical-align:middle;margin-right:8px;border-radius:4px;">';
+                            }
+                            echo '<p style="text-align:center;font-weight:bold;">'. $imgTag . 'Restaurant: '.htmlspecialchars($name).
+                                 ' <a href="chef_login.php" style="font-size:0.8rem;">(change)</a></p>';
+                        }
+                        ?>
                         <form method="POST" action="chef_login_validate.php">
+                            <input type="hidden" name="res_code" value="<?php echo htmlspecialchars($res_code); ?>">
                             <div class="user-box">
                                 <input type="text" name="phone" maxlength="10" value="<?php echo $phone; ?>"
                                     required="">
@@ -504,8 +580,14 @@ if (isset($_SESSION['is_error'])) {
 
 
                             <div class="user-box">
-                                <a href="forgot_pass/sendVerificationCode.php" class="forgot">forgot password?</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                <a href="../commonPages/login.php" style="color:blue; text-decoration:none;">Login&nbsp;as&nbsp;a&nbsp;Manager?</a>
+                                <?php
+                                $suffix = '';
+                                if (!empty($res_code)) {
+                                    $suffix = '?res_code=' . urlencode($res_code);
+                                }
+                                ?>
+                                <a href="forgot_pass/sendVerificationCode.php<?php echo $suffix; ?>" class="forgot">forgot password?</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                <a href="../commonPages/login.php<?php echo $suffix; ?>" style="color:blue; text-decoration:none;">Login&nbsp;as&nbsp;a&nbsp;Manager?</a>
                             </div>
                             <div class="Submitbtn">
                                 <span></span>

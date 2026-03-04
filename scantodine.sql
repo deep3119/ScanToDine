@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Feb 17, 2024 at 06:22 PM
--- Server version: 10.4.28-MariaDB
--- PHP Version: 8.2.4
+-- Generation Time: Feb 28, 2026 at 01:51 PM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -42,7 +42,8 @@ CREATE TABLE `bill_info` (
 
 INSERT INTO `bill_info` (`id`, `res_code`, `tax_rate`, `add_charge`, `dis`, `upi_id`) VALUES
 (20, 421340, 10, 20, 2, 'test2314'),
-(32, 547902, 18, 20, 2, '-');
+(32, 547902, 18, 20, 2, '-'),
+(33, 771843, 5, 0, 0, '-');
 
 -- --------------------------------------------------------
 
@@ -159,7 +160,13 @@ INSERT INTO `feedbacks` (`id`, `res_code`, `username`, `fb_email`, `fb_subject`,
 (22, 547902, 'Testing', 'art@gmail.com', 'General Feedback', 'thankt', 5),
 (23, 547902, 'Testing', 'art@gmail.com', 'General Feedback', 'thankt', 4),
 (24, 547902, 'Testing', 'art@gmail.com', 'General Feedback', 'thankt', 3),
-(25, 547902, 'aryan', 'shivang123@gmail.com', 'General Feedback', 'Delicious ', 5);
+(25, 547902, 'aryan', 'shivang123@gmail.com', 'General Feedback', 'Delicious ', 5),
+(26, 771843, 'aryan', 'art@gmail.com', 'General Feedback', 'its very testy', 5),
+(27, 771843, 'test11', 'shivang123@gmail.com', 'Issues', 'You are too costly', 2),
+(28, 547902, 'Testing', 'dm@gmail.com', 'General Feedback', 'Tasty food 🤣🤣', 5),
+(29, 547902, 'Aryan', 'art@gmail.com', 'Other', 'Thank you for delicious dishes 😋😋', 5),
+(30, 697845, 'Aryan as a customer ', 'art@gmail.com', 'General Feedback', 'Very good restaurant', 5),
+(31, 658263, 'Munna', 'munna@gmail.com', 'General Feedback', 'Bested', 5);
 
 -- --------------------------------------------------------
 
@@ -187,6 +194,8 @@ INSERT INTO `food_items` (`food_type_id`, `food_id`, `res_id`, `type_name`, `typ
 (14717852, 101315, 454082, 'Paneer makhan', 300, 'Very tasty 😋'),
 (14807411, 101600, 454082, 'Cheese aloo Paratha ', 200, 'Very tasty and cheesy'),
 (16743016, 101600, 547902, 'cheese aloo paratha', 200, 'with cheesy delight'),
+(17819254, 101549, 547902, 'ras_gulla', 40, '2 piece'),
+(17922905, 101210, 658263, 'dosa', 10, 'best'),
 (22352204, 101642, 421340, 'pav bhaji', 50, 'affw'),
 (23502636, 101600, 826068, 'Undefined', 0, 'Undefined'),
 (23538814, 101343, 421340, 'Undefined', 0, 'Undefined'),
@@ -200,17 +209,20 @@ INSERT INTO `food_items` (`food_type_id`, `food_id`, `res_id`, `type_name`, `typ
 (28352862, 101203, 421340, 'naylon', 35, 'with marcha'),
 (28920420, 101175, 454082, 'Dal makhani spicy ', 1330, 'Very tasty 😋'),
 (29126207, 101343, 421340, 'Undefined', 0, 'Undefined'),
+(29727379, 101614, 771843, 'gujarati normal', 100, 'normal gujarati, 4 roti...'),
 (30835174, 101273, 826068, 'Undefined', 0, 'Undefined'),
-(32761059, 101315, 897801, 'panner tikka', 129, 'Paneerr masaala'),
+(32562003, 101210, 697845, 'special dosa', 130, 'special masala'),
 (33049101, 101098, 421340, 'kadhi', 40, 'special kadhi'),
+(34909714, 101252, 697845, 'special idli vada', 60, '3 piece'),
+(37573486, 101614, 771843, 'gujarati normal 2', 120, 'special'),
 (37951681, 101628, 547902, 'pubjabi lassi', 30, 'jordarr'),
 (38189561, 101280, 236424, 'manchurian dry', 100, 'testy manchurian '),
 (38330318, 101042, 547902, 'burger 1', 20, 'jabardast'),
 (38370494, 101315, 421340, 'Undefined', 0, 'Undefined'),
-(40381419, 101315, 897801, 'paneer masala', 299, 'ohk sir'),
 (41620862, 101315, 421340, 'Undefined', 0, 'Undefined'),
 (42034371, 101175, 454082, 'Dal makhani', 200, 'Very tasty 😋'),
 (43292798, 101203, 236424, 'dhokla simple', 50, 'delicious dhokla'),
+(44933720, 101252, 658263, 'idli', 520, 'best'),
 (45307434, 101343, 236424, 'ghughra spicy', 50, '2 piece'),
 (47109468, 101600, 547902, 'Panjabi allo paratha', 100, 'with achar'),
 (48014984, 101252, 454082, 'Sambhar', 201, 'Very tasty 😋'),
@@ -232,14 +244,18 @@ INSERT INTO `food_items` (`food_type_id`, `food_id`, `res_id`, `type_name`, `typ
 (67631600, 101343, 421340, 'jabardast ghughra ', 50, 'with chatni, sev'),
 (72371920, 101203, 421340, 'dhokla 1', 40, 'delicious dhokla'),
 (73992410, 101607, 421340, 'special chole', 40, 'with onions, marcha'),
+(74616954, 101350, 658263, 'khicdi', 5641231, 'jiyfguy'),
 (75957043, 101203, 421340, 'surti khaman', 30, 'marcha, chatni'),
+(77033398, 101252, 697845, 'idli sabhar', 40, '2 piece'),
 (77037466, 101210, 454082, 'Masala dosa ', 160, 'Very tasty 😋'),
 (77126579, 101287, 421340, 'meduvada', 30, '3 piece  '),
 (78536497, 101343, 421340, 'Undefined', 0, 'Undefined'),
 (79381940, 101343, 826068, 'Undefined', 0, 'Undefined'),
+(80738713, 101210, 697845, 'paper dosa', 100, 'simple paper dosa'),
 (81778408, 101245, 421340, 'Undefined', 0, 'Undefined'),
 (82397876, 101343, 421340, 'Undefined', 0, 'Undefined'),
 (82761663, 101628, 454082, 'Strawberry ', 300, 'Very tasty 😋'),
+(84634875, 101287, 658263, 'medu vada', 10, 'best'),
 (84767449, 101252, 421340, 'normal idli', 40, 'with chatni'),
 (86118522, 101042, 421340, 'burger cheese', 100, 'Special cheese added with extra layers'),
 (86423292, 101315, 547902, 'paneer tikka', 170, 'extra cheese, paneer'),
@@ -280,7 +296,6 @@ INSERT INTO `inventory` (`item_id`, `res_code`, `item_name`, `item_qun`, `mes_un
 (24, 771843, 'sample2', 11, 'DOZEN', 'JAIN ITEM', NULL, '2024-01-14'),
 (27, 454082, 'Onion', 50, 'KILOGRAM', 'VEGETARIAN', NULL, '2024-01-18'),
 (28, 454082, 'Garlic', 29, 'KILOGRAM', 'VEGETARIAN', NULL, '2024-01-18'),
-(30, 897801, 'Paneer', 5, 'KILOGRAM', 'DAIRY ITEM', NULL, '2024-01-23'),
 (44, 547902, 'egges', 23, 'DOZEN', 'EGGETARIAN', '[\"test\",\"test2\",\"test3\"]', '2024-02-10'),
 (45, 547902, 'sam', 34, 'KILOGRAM', 'VEGETARIAN', '[\"test\",\"test2\",\"test3\"]', '2024-02-10'),
 (46, 547902, 'paneer', 14, 'KILOGRAM', 'VEGETARIAN', '[\"test\",\"test2\",\"test3\"]', '2024-02-10'),
@@ -296,6 +311,7 @@ CREATE TABLE `orders` (
   `order_id` int(12) NOT NULL,
   `cus_id` int(10) NOT NULL,
   `order_date` datetime NOT NULL,
+  `order_finish_date` datetime DEFAULT NULL,
   `table_num` int(3) NOT NULL,
   `res_id` int(6) NOT NULL,
   `items_det` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`items_det`)),
@@ -308,39 +324,50 @@ CREATE TABLE `orders` (
 -- Dumping data for table `orders`
 --
 
-INSERT INTO `orders` (`order_id`, `cus_id`, `order_date`, `table_num`, `res_id`, `items_det`, `amount`, `completion_code`, `order_status`) VALUES
-(2, 20, '2024-01-27 11:05:58', 3, 547902, '{\"16743016\":1,\"28340041\":1,\"86423292\":2,\"16743016-inst\":\"more spicy\",\"28340041-inst\":\"more cheese\",\"86423292-inst\":\"\"}', 875.336, 823491, 'finished'),
-(8, 26, '2024-01-28 05:10:58', 3, 547902, '{\"47109468\":3,\"47109468-inst\":\"it should be too spicy\"}', 366.52, 728325, 'finished'),
-(9, 26, '2024-01-28 08:46:15', 3, 547902, '{\"16743016\":5,\"16743016-inst\":\"\"}', 1117.8, 158251, 'finished'),
-(10, 28, '2024-01-29 11:37:18', 2, 421340, '{\"10855733\":2,\"53932412\":1,\"10855733-inst\":\"\",\"53932412-inst\":\"\"}', 170.52, 100095, 'placed'),
-(12, 28, '2024-01-29 11:56:42', 5, 421340, '{\"27095744\":1,\"64215611\":2,\"27095744-inst\":\"\",\"64215611-inst\":\"\"}', 256.76, 765434, 'finished'),
-(13, 28, '2024-01-29 12:00:22', 1, 421340, '{\"77126579\":2,\"77126579-inst\":\"\"}', 84.28, 973398, 'placed'),
-(14, 29, '2024-01-29 10:38:52', 2, 771843, '{\"86489911\":1,\"86489911-inst\":\"\"}', 50, 916398, 'finished'),
-(15, 29, '2024-01-29 10:42:57', 2, 771843, '{\"61239430\":1,\"86489911\":1,\"61239430-inst\":\"\",\"86489911-inst\":\"\"}', 110, 365790, 'finished'),
-(16, 29, '2024-01-29 10:45:51', 5, 771843, '{\"91605103\":2,\"91605103-inst\":\"\"}', 80, 289922, 'finished'),
-(17, 26, '2024-01-30 12:48:09', 2, 547902, '{\"28340041\":1,\"28340041-inst\":\"\"}', 234.6, 834974, 'finished'),
-(18, 26, '2024-01-30 10:25:51', 2, 547902, '{\"16743016\":1,\"16743016-inst\":\"\"}', 234.6, 658308, 'finished'),
-(19, 26, '2024-01-31 09:44:05', 2, 547902, '{\"16743016\":1,\"16743016-inst\":\"\"}', 234.6, 511601, 'finished'),
-(20, 26, '2024-02-01 11:51:56', 2, 547902, '{\"28340041\":1,\"28340041-inst\":\"\"}', 234.6, 768152, 'finished'),
-(21, 26, '2024-02-01 11:52:04', 2, 547902, '{\"28340041\":1,\"28340041-inst\":\"\"}', 234.6, 168839, 'finished'),
-(22, 26, '2024-02-01 01:57:18', 2, 547902, '{\"47109468\":3,\"47109468-inst\":\"\"}', 345, 646348, 'finished'),
-(23, 30, '2024-02-01 10:20:06', 2, 547902, '{\"16743016\":2,\"16743016-inst\":\"\"}', 455.4, 539761, 'finished'),
-(24, 30, '2024-02-01 10:21:12', 2, 547902, '{\"86423292\":1,\"86423292-inst\":\"\"}', 201.48, 695462, 'finished'),
-(25, 30, '2024-02-01 10:27:25', 2, 547902, '{\"86423292\":1,\"86423292-inst\":\"\"}', 201.48, 293634, 'finished'),
-(26, 30, '2024-02-01 10:32:31', 2, 547902, '{\"86423292\":1,\"86423292-inst\":\"\"}', 201.48, 129424, 'finished'),
-(27, 30, '2024-02-03 09:30:12', 2, 547902, '{\"28340041\":1,\"47109468\":1,\"28340041-inst\":\"\",\"47109468-inst\":\"\"}', 345, 750884, 'finished'),
-(28, 30, '2024-02-03 09:38:01', 2, 547902, '{\"47109468\":2,\"47109468-inst\":\"\"}', 234.6, 858746, 'finished'),
-(29, 30, '2024-02-03 09:38:50', 2, 547902, '{\"47109468\":2,\"47109468-inst\":\"\"}', 234.6, 615912, 'finished'),
-(30, 30, '2024-02-03 10:10:09', 1, 547902, '{\"16743016\":1,\"28340041\":2,\"47109468\":2,\"86423292\":4,\"16743016-inst\":\"\",\"28340041-inst\":\"\",\"47109468-inst\":\"\",\"86423292-inst\":\"\"}', 1647.72, 429150, 'finished'),
-(31, 30, '2024-02-04 11:34:28', 2, 547902, '{\"86423292\":1,\"86423292-inst\":\"\"}', 201.48, 563006, 'finished'),
-(32, 30, '2024-02-04 01:09:54', 2, 547902, '{\"16743016\":2,\"16743016-inst\":\"\"}', 455.4, 472853, 'placed'),
-(33, 26, '2024-02-04 09:10:21', 1, 547902, '{\"47109468\":1,\"47109468-inst\":\"\"}', 124.2, 246486, 'placed'),
-(34, 26, '2024-02-04 09:15:46', 1, 547902, '{\"47109468\":1,\"47109468-inst\":\"\"}', 124.2, 469476, 'placed'),
-(35, 30, '2024-02-06 09:36:04', 2, 547902, '{\"16743016\":1,\"16743016-inst\":\"\"}', 234.6, 196342, 'placed'),
-(36, 26, '2024-02-10 08:57:57', 2, 547902, '{\"28340041\":1,\"37951681\":1,\"28340041-inst\":\"\",\"37951681-inst\":\"\"}', 267.72, 944510, 'placed'),
-(37, 30, '2024-02-10 11:05:43', 1, 547902, '{\"37951681\":1,\"47109468\":1,\"37951681-inst\":\"\",\"47109468-inst\":\"\"}', 123.832, 842384, 'finished'),
-(38, 30, '2024-02-10 11:07:08', 1, 547902, '{\"28340041\":2,\"37951681\":1,\"47109468\":1,\"28340041-inst\":\"\",\"37951681-inst\":\"\",\"47109468-inst\":\"\"}', 499.192, 367912, 'placed'),
-(39, 30, '2024-02-16 07:23:06', 2, 547902, '{\"11929655\":2,\"11929655-inst\":\"\"}', 112.112, 779015, 'placed');
+INSERT INTO `orders` (`order_id`, `cus_id`, `order_date`, `order_finish_date`, `table_num`, `res_id`, `items_det`, `amount`, `completion_code`, `order_status`) VALUES
+(2, 20, '2024-01-27 11:05:58', NULL, 3, 547902, '{\"16743016\":1,\"28340041\":1,\"86423292\":2,\"16743016-inst\":\"more spicy\",\"28340041-inst\":\"more cheese\",\"86423292-inst\":\"\"}', 875.336, 823491, 'finished'),
+(8, 26, '2024-01-28 05:10:58', NULL, 3, 547902, '{\"47109468\":3,\"47109468-inst\":\"it should be too spicy\"}', 366.52, 728325, 'finished'),
+(9, 26, '2024-01-28 08:46:15', NULL, 3, 547902, '{\"16743016\":5,\"16743016-inst\":\"\"}', 1117.8, 158251, 'finished'),
+(10, 28, '2024-01-29 11:37:18', NULL, 2, 421340, '{\"10855733\":2,\"53932412\":1,\"10855733-inst\":\"\",\"53932412-inst\":\"\"}', 170.52, 100095, 'placed'),
+(12, 28, '2024-01-29 11:56:42', NULL, 5, 421340, '{\"27095744\":1,\"64215611\":2,\"27095744-inst\":\"\",\"64215611-inst\":\"\"}', 256.76, 765434, 'finished'),
+(13, 28, '2024-01-29 12:00:22', NULL, 1, 421340, '{\"77126579\":2,\"77126579-inst\":\"\"}', 84.28, 973398, 'placed'),
+(14, 29, '2024-01-29 10:38:52', NULL, 2, 771843, '{\"86489911\":1,\"86489911-inst\":\"\"}', 50, 916398, 'finished'),
+(15, 29, '2024-01-29 10:42:57', NULL, 2, 771843, '{\"61239430\":1,\"86489911\":1,\"61239430-inst\":\"\",\"86489911-inst\":\"\"}', 110, 365790, 'finished'),
+(16, 29, '2024-01-29 10:45:51', NULL, 5, 771843, '{\"91605103\":2,\"91605103-inst\":\"\"}', 80, 289922, 'finished'),
+(17, 26, '2024-01-30 12:48:09', NULL, 2, 547902, '{\"28340041\":1,\"28340041-inst\":\"\"}', 234.6, 834974, 'finished'),
+(18, 26, '2024-01-30 10:25:51', NULL, 2, 547902, '{\"16743016\":1,\"16743016-inst\":\"\"}', 234.6, 658308, 'finished'),
+(19, 26, '2024-01-31 09:44:05', NULL, 2, 547902, '{\"16743016\":1,\"16743016-inst\":\"\"}', 234.6, 511601, 'finished'),
+(20, 26, '2024-02-01 11:51:56', NULL, 2, 547902, '{\"28340041\":1,\"28340041-inst\":\"\"}', 234.6, 768152, 'finished'),
+(21, 26, '2024-02-01 11:52:04', NULL, 2, 547902, '{\"28340041\":1,\"28340041-inst\":\"\"}', 234.6, 168839, 'finished'),
+(22, 26, '2024-02-01 01:57:18', NULL, 2, 547902, '{\"47109468\":3,\"47109468-inst\":\"\"}', 345, 646348, 'finished'),
+(24, 30, '2024-02-01 10:21:12', NULL, 2, 547902, '{\"86423292\":1,\"86423292-inst\":\"\"}', 201.48, 695462, 'finished'),
+(25, 30, '2024-02-01 10:27:25', NULL, 2, 547902, '{\"86423292\":1,\"86423292-inst\":\"\"}', 201.48, 293634, 'finished'),
+(26, 30, '2024-02-01 10:32:31', NULL, 2, 547902, '{\"86423292\":1,\"86423292-inst\":\"\"}', 201.48, 129424, 'finished'),
+(27, 30, '2024-02-03 09:30:12', NULL, 2, 547902, '{\"28340041\":1,\"47109468\":1,\"28340041-inst\":\"\",\"47109468-inst\":\"\"}', 345, 750884, 'finished'),
+(28, 30, '2024-02-03 09:38:01', NULL, 2, 547902, '{\"47109468\":2,\"47109468-inst\":\"\"}', 234.6, 858746, 'finished'),
+(29, 30, '2024-02-03 09:38:50', NULL, 2, 547902, '{\"47109468\":2,\"47109468-inst\":\"\"}', 234.6, 615912, 'finished'),
+(30, 30, '2024-02-03 10:10:09', NULL, 1, 547902, '{\"16743016\":1,\"28340041\":2,\"47109468\":2,\"86423292\":4,\"16743016-inst\":\"\",\"28340041-inst\":\"\",\"47109468-inst\":\"\",\"86423292-inst\":\"\"}', 1647.72, 429150, 'finished'),
+(31, 30, '2024-02-04 11:34:28', NULL, 2, 547902, '{\"86423292\":1,\"86423292-inst\":\"\"}', 201.48, 563006, 'finished'),
+(32, 30, '2024-02-04 01:09:54', '2024-02-29 04:25:24', 2, 547902, '{\"16743016\":2,\"16743016-inst\":\"\"}', 455.4, 472853, 'finished'),
+(33, 26, '2024-02-04 09:10:21', '2024-02-29 04:25:40', 1, 547902, '{\"47109468\":1,\"47109468-inst\":\"\"}', 124.2, 246486, 'finished'),
+(34, 26, '2024-02-04 09:15:46', '2024-02-29 04:25:53', 1, 547902, '{\"47109468\":1,\"47109468-inst\":\"\"}', 124.2, 469476, 'finished'),
+(35, 30, '2024-02-06 09:36:04', '2024-02-29 04:26:04', 2, 547902, '{\"16743016\":1,\"16743016-inst\":\"\"}', 234.6, 196342, 'finished'),
+(36, 26, '2024-02-10 08:57:57', '2024-02-29 04:26:16', 2, 547902, '{\"28340041\":1,\"37951681\":1,\"28340041-inst\":\"\",\"37951681-inst\":\"\"}', 267.72, 944510, 'finished'),
+(37, 30, '2024-02-10 11:05:43', NULL, 1, 547902, '{\"37951681\":1,\"47109468\":1,\"37951681-inst\":\"\",\"47109468-inst\":\"\"}', 123.832, 842384, 'finished'),
+(38, 30, '2024-02-10 11:07:08', '2024-02-29 04:26:33', 1, 547902, '{\"28340041\":2,\"37951681\":1,\"47109468\":1,\"28340041-inst\":\"\",\"37951681-inst\":\"\",\"47109468-inst\":\"\"}', 499.192, 367912, 'finished'),
+(39, 30, '2024-02-16 07:23:06', '2024-02-29 04:26:53', 2, 547902, '{\"11929655\":2,\"11929655-inst\":\"\"}', 112.112, 779015, 'finished'),
+(40, 34, '2024-02-24 05:24:30', NULL, 1, 771843, '{\"61239430\":1,\"61239430-inst\":\"Prepare it well\"}', 60, 235859, 'finished'),
+(41, 34, '2024-02-24 06:20:29', '2024-02-24 06:28:33', 1, 771843, '{\"61239430\":1,\"61239430-inst\":\"\"}', 60, 553015, 'finished'),
+(42, 35, '2024-02-24 06:36:22', '2024-02-24 06:37:23', 2, 771843, '{\"86489911\":1,\"86489911-inst\":\"\"}', 50, 278555, 'finished'),
+(43, 35, '2024-02-28 09:55:28', '2024-02-28 10:11:34', 2, 771843, '{\"61239430\":1,\"61239430-inst\":\"\"}', 60, 335127, 'finished'),
+(44, 35, '2024-02-28 10:12:55', '2024-02-28 07:12:10', 2, 771843, '{\"86489911\":1,\"86489911-inst\":\"\"}', 50, 157351, 'finished'),
+(45, 35, '2024-02-28 06:17:27', '2024-02-28 06:17:57', 5, 771843, '{\"29727379\":1,\"29727379-inst\":\"No Onion\"}', 100, 586368, 'finished'),
+(46, 30, '2024-02-29 10:45:16', '2024-02-29 10:47:14', 2, 547902, '{\"16743016\":2,\"47109468\":2,\"16743016-inst\":\"Jain only \",\"47109468-inst\":\"Put more onion\"}', 713.44, 413807, 'finished'),
+(47, 63, '2024-02-29 04:31:25', '2024-02-29 04:42:09', 4, 547902, '{\"11929655\":1,\"17819254\":2,\"11929655-inst\":\"\",\"17819254-inst\":\"\"}', 158.368, 528528, 'finished'),
+(48, 63, '2024-02-29 04:49:12', '2024-02-29 05:03:38', 4, 547902, '{\"91616907\":2,\"91616907-inst\":\"Add extra spicy spicy Souce\"}', 88.984, 765983, 'finished'),
+(49, 63, '2024-02-29 05:05:04', NULL, 4, 547902, '{\"16743016\":1,\"16743016-inst\":\"Normal preparation \"}', 250.88, 704537, 'placed'),
+(50, 65, '2024-02-29 06:16:18', '2024-02-29 06:17:42', 3, 697845, '{\"32562003\":2,\"32562003-inst\":\"Spicy 🔥🔥\"}', 260, 771432, 'finished'),
+(51, 67, '2025-11-17 10:36:48', NULL, 5, 658263, '{\"84634875\":3,\"84634875-inst\":\"\"}', 30, 378543, 'placed');
 
 -- --------------------------------------------------------
 
@@ -353,21 +380,24 @@ CREATE TABLE `restaurant` (
   `res_name` varchar(255) NOT NULL,
   `res_code` int(6) NOT NULL,
   `owner_uid` int(15) NOT NULL,
-  `res_address` varchar(255) NOT NULL
+  `res_address` varchar(255) NOT NULL,
+  `res_image` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `restaurant`
 --
 
-INSERT INTO `restaurant` (`id`, `res_name`, `res_code`, `owner_uid`, `res_address`) VALUES
-(2, 'test', 421340, 3, 'asgher'),
-(3, 'Test', 547902, 4, 'Abc'),
-(5, 'Sample', 897801, 7, 'Ahmedabad '),
-(7, 'test2', 236424, 9, 'surat'),
-(8, 'test', 826068, 10, 'ahemdabasd'),
-(9, 'sample restaurant', 771843, 13, 'mumbai'),
-(12, 'Honest ', 454082, 27, 'Shashtri Nagar');
+INSERT INTO `restaurant` (`id`, `res_name`, `res_code`, `owner_uid`, `res_address`, `res_image`) VALUES
+(2, 'test', 421340, 3, 'asgher', 'res_421340.jpg'),
+(3, 'Test', 547902, 4, 'Abc', 'res_547902.jpg'),
+(7, 'test2', 236424, 9, 'surat', 'res_236424.jpg'),
+(8, 'test', 826068, 10, 'ahemdabasd', 'res_826068.jpg'),
+(9, 'sample restaurant', 771843, 13, 'mumbai', 'res_771843.jpg'),
+(12, 'Honest ', 454082, 27, 'Shashtri Nagar', 'res_454082.jpg'),
+(13, 'temp', 747971, 31, 'temp', 'res_747971.jpg'),
+(14, 'RajDhani', 697845, 64, 'Bopal, Ahmedabad', 'res_697845.jpg'),
+(15, 'Prexa', 658263, 66, 'kalri', 'res_658263.jpg');
 
 -- --------------------------------------------------------
 
@@ -389,20 +419,29 @@ INSERT INTO `tables` (`table_id`, `res_id`, `table_num`) VALUES
 (61, 897801, 1),
 (62, 897801, 2),
 (63, 897801, 3),
-(89, 547902, 1),
-(90, 547902, 2),
-(91, 547902, 3),
 (92, 421340, 1),
 (93, 421340, 2),
 (94, 421340, 3),
 (95, 421340, 4),
 (96, 421340, 5),
-(97, 771843, 1),
-(98, 771843, 2),
-(99, 771843, 3),
-(100, 771843, 4),
-(101, 771843, 5),
-(102, 547902, 4);
+(114, 771843, 1),
+(115, 771843, 2),
+(116, 771843, 3),
+(117, 547902, 1),
+(118, 547902, 2),
+(119, 547902, 3),
+(120, 547902, 4),
+(121, 547902, 5),
+(122, 776112, 1),
+(123, 776112, 2),
+(124, 697845, 1),
+(125, 697845, 2),
+(126, 697845, 3),
+(127, 658263, 1),
+(128, 658263, 2),
+(129, 658263, 3),
+(130, 658263, 4),
+(131, 658263, 5);
 
 -- --------------------------------------------------------
 
@@ -426,18 +465,30 @@ CREATE TABLE `users` (
 
 INSERT INTO `users` (`u_id`, `u_name`, `u_email`, `u_phone`, `password`, `res_code`, `role`) VALUES
 (3, 'shivang', 'shivang@gmail.com', '2222222222', '111111111111', 421340, 'manager'),
-(4, 'test', 'test@gmail.com', '1111111111', '123', 547902, 'manager'),
-(7, 'Test2', 'Test2@gmail.com', '3333333333', '123', 897801, 'manager'),
-(9, 'test2', 'test2@gmail.com', '9999999999', '123', 236424, 'manager'),
-(10, 'namra', 'namra@1212', '5555555555', '123', 826068, 'manager'),
+(4, 'test', 'test@gmail.com', '1111111111', '1111111111', 547902, 'manager'),
+(9, 'test2', 'test2@gmail.com', '9999999999', '9999999999', 236424, 'manager'),
+(10, 'namra', 'namra@1212', '5555555555', '5555555555', 826068, 'manager'),
 (13, 'sample', 'sample@gmail.com', '1212121212', '111111111111', 771843, 'manager'),
 (20, 'test', 'test@gmail.com', '1212121212', '111111111111', 547902, 'customer'),
-(23, 'test', 'test@gmail.com', '1234567822', '111111111111', 547902, 'customer'),
 (26, 'aryan', 'aryan@gmail.com', '9898989898', '111111111111', 547902, 'customer'),
 (27, 'Shiv', 'neel@gmail.com', '1000009999', '12348900', 454082, 'manager'),
 (28, 'test5', 'test5@gmail.com', '9090909090', '111111111111', 421340, 'customer'),
 (29, 'new test', 'new@123', '0101010101', '111111111111', 771843, 'customer'),
-(30, 'Testing', 'Testing@gmail.com', '2121212121', '121212121212', 547902, 'customer');
+(30, 'Testing', 'Testing@gmail.com', '2121212121', '121212121212', 547902, 'customer'),
+(31, 'temp', 'temp12@gmail.com', '1212122005', '111111111111', 747971, 'manager'),
+(32, 'aryan', 'aryanparvani12@gmail.com', '6353953587', '222222222222', 776112, 'manager'),
+(34, 'aryan', 'aryanparvani12@gmail.com', '6353953587', '111111111111', 771843, 'customer'),
+(35, 'test11', 'test11@gmail.com', '2222222222', '111111111111', 771843, 'customer'),
+(52, 'chef', 'chef2@gmail.com', '3333333333', '333333333333', 771843, 'chef'),
+(57, 'krunal', 'krunal@gmail.com', '9292929292', '111111111111', 771843, 'chef'),
+(58, 'shivang', 'shivang@gmail.com', '2929292929', '222222222222', 771843, 'chef'),
+(60, 'krunali', 'krunali@gmail.com', '2345678145', '999999999999', 771843, 'chef'),
+(62, 'Neel Parikh', 'sample@1212', '2222222220', 'ssssssssssss', 547902, 'chef'),
+(63, 'Aryan', 'aryan_p@gmail.com', '6353953578', '111111111111', 547902, 'customer'),
+(64, 'rajesh', 'rajesh@gmail.com', '1231231231', '111111111111', 697845, 'manager'),
+(65, 'Aryan as a customer ', 'Aryan12@gmail.com', '6353953587', '111111111111', 697845, 'customer'),
+(66, 'abc', 'abc@gmail.com', '0000000000', 'abc@1234', 658263, 'manager'),
+(67, 'Munna', 'Munna@gmail.com', '0987654321', 'munna@123', 658263, 'customer');
 
 -- --------------------------------------------------------
 
@@ -463,7 +514,16 @@ INSERT INTO `verification_codes` (`id`, `email`, `code`) VALUES
 (38, 'shivangpandya6212@gm', 2153),
 (39, 'shivangpandya6212@gm', 6070),
 (40, 'shivangpandya6212@gm', 7940),
-(48, 'aryanparvani12@gmail', 5526);
+(48, 'aryanparvani12@gmail', 5526),
+(52, 'aryanparvani12@gmail', 6973),
+(54, 'aryanparvani12@gmail', 9242),
+(58, 'temp12@gmail.com', 5254),
+(59, 'aryanparvani12@gmail', 5661),
+(64, 'shivang@gmail.com', 8341),
+(67, 'neel@gmail.com', 8041),
+(68, 'neel@gmail.com', 5316),
+(69, 'neel@gmail.com', 9207),
+(70, 'neel@gmail.com', 6780);
 
 --
 -- Indexes for dumped tables
@@ -531,7 +591,8 @@ ALTER TABLE `tables`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`u_id`),
-  ADD UNIQUE KEY `u_phone` (`u_phone`,`res_code`);
+  ADD UNIQUE KEY `u_phone` (`u_phone`,`res_code`),
+  ADD UNIQUE KEY `u_phone_2` (`u_phone`,`res_code`,`role`);
 
 --
 -- Indexes for table `verification_codes`
@@ -547,49 +608,49 @@ ALTER TABLE `verification_codes`
 -- AUTO_INCREMENT for table `bill_info`
 --
 ALTER TABLE `bill_info`
-  MODIFY `id` int(6) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=33;
+  MODIFY `id` int(6) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
 
 --
 -- AUTO_INCREMENT for table `feedbacks`
 --
 ALTER TABLE `feedbacks`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
 
 --
 -- AUTO_INCREMENT for table `inventory`
 --
 ALTER TABLE `inventory`
-  MODIFY `item_id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=48;
+  MODIFY `item_id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=49;
 
 --
 -- AUTO_INCREMENT for table `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `order_id` int(12) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=40;
+  MODIFY `order_id` int(12) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=52;
 
 --
 -- AUTO_INCREMENT for table `restaurant`
 --
 ALTER TABLE `restaurant`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT for table `tables`
 --
 ALTER TABLE `tables`
-  MODIFY `table_id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=103;
+  MODIFY `table_id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=132;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `u_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
+  MODIFY `u_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=68;
 
 --
 -- AUTO_INCREMENT for table `verification_codes`
 --
 ALTER TABLE `verification_codes`
-  MODIFY `id` int(5) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=52;
+  MODIFY `id` int(5) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=72;
 
 --
 -- Constraints for dumped tables
